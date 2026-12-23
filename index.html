@@ -92,7 +92,7 @@
   <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div class="w-9 h-9 rounded-lg gold-gradient flex items-center justify-center text-obsidian font-serif font-bold text-lg shadow-sm shrink-0">
+        <div id="brandLogoTap" class="w-9 h-9 rounded-lg gold-gradient flex items-center justify-center text-obsidian font-serif font-bold text-lg shadow-sm shrink-0">
           SP
         </div>
         <div class="leading-tight truncate">
@@ -111,8 +111,8 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="postPropertyNavBtn" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors">
-          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-          <span>Post Property</span>
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+          <span>List Property</span>
         </button>
         <button id="shortlistNavBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors" aria-label="View shortlisted spaces">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-gold"></i>
@@ -137,6 +137,30 @@
     </div>
   </header>
 
+  <!-- Hidden Owner-Only Admin Bar (Only visible at #admin URL or Owner unlock) -->
+  <div id="ownerAdminBar" class="hidden bg-charcoal border-b-2 border-gold text-white sticky top-16 z-30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-xs font-semibold text-gold">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>Owner Mode Active — SP Tiwari</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="adminAddListingBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          + Add Live Property
+        </button>
+        <button id="adminDownloadHtmlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg gold-gradient text-obsidian text-xs font-semibold hover:opacity-95 transition-opacity">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Download Updated index.html
+        </button>
+        <button id="adminExitBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-medium transition-colors">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          Exit
+        </button>
+      </div>
+    </div>
+  </div>
+
   <main id="top">
     <!-- Hero Section with 99acres-Style Search Launcher -->
     <section class="relative overflow-hidden bg-obsidian">
@@ -153,7 +177,7 @@
             <span>LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI</span>
           </div>
           <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight tracking-tight">
-            Search, Post &amp; Lease Properties in <span class="text-gold">Lucknow, Mumbai &amp; Delhi-NCR</span>
+            Verified Luxury &amp; Commercial Properties in <span class="text-gold">Lucknow, Mumbai &amp; Delhi-NCR</span>
           </h1>
           <p class="mt-3.5 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
             Verified property portal for corporate offices &amp; 2,000+ sq ft coaching spaces in Hazratganj &amp; Naval Kishore Road, modern flats &amp; villas in Aliganj, plus luxury residential &amp; commercial advisory in Mumbai, Delhi, Noida, Greater Noida &amp; Gurugram.
@@ -181,8 +205,8 @@
 
           <div class="mt-5 flex flex-wrap gap-2.5">
             <button id="heroPostPropertyBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm transition-colors">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              Post Free Property Listing
+              <i data-lucide="send" class="w-4 h-4"></i>
+              List Your Property With SP Tiwari
             </button>
             <button id="openCalcBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs sm:text-sm transition-colors">
               <i data-lucide="calculator" class="w-4 h-4 text-gold"></i>
@@ -231,7 +255,7 @@
             Property Listings (<span id="resultsCount">0</span>)
           </h2>
           <p class="mt-1 text-sm text-slate-600 max-w-xl">
-            Filter by city, deal type, furnishing, or keyword — or tap <strong>+ Post Property</strong> to add your own live listings with photos.
+            Curated &amp; verified commercial and residential spaces. Have a property to sell or lease? Tap <strong>List Your Property</strong> to submit directly to SP Tiwari.
           </p>
         </div>
 
@@ -248,8 +272,8 @@
           </div>
 
           <button id="showcasePostBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            Add New Listing
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            List Your Property
           </button>
         </div>
       </div>
@@ -438,10 +462,10 @@
                   <p class="text-xs text-gold truncate">BY SP TIWARI · Realtor Shyam Prakash Tiwari</p>
                 </div>
               </div>
-              <button id="openSettingsBtn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-slate-200 transition-colors" title="Customize contact numbers & links">
-                <i data-lucide="settings" class="w-3.5 h-3.5 text-gold"></i>
-                Edit Info
-              </button>
+              <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-semibold text-emerald-300">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                Verified
+              </span>
             </div>
 
             <p class="mt-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -510,19 +534,11 @@
             </div>
 
             <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
-              <button id="copyBioBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/30 text-gold text-xs font-semibold transition-colors">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                Copy Bio Text
-              </button>
-              <button id="openPublishGuideBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
-                <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
-                Publish Guide
+              <button id="copyBioBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/30 text-gold text-xs font-semibold transition-colors">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                Copy Contact Card &amp; Share
               </button>
             </div>
-
-            <p id="contactStatusNote" class="mt-3 text-[11px] text-slate-400">
-              All official contact links (Phone, WhatsApp, Channel, Email, YouTube &amp; Instagram) are live and ready to publish.
-            </p>
           </div>
         </div>
 
@@ -655,11 +671,13 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="footerEditBtn" type="button" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors">
-            Edit Contact Info
-          </button>
-          <button id="footerDownloadBtn" type="button" class="px-3.5 py-2 rounded-lg gold-gradient text-obsidian text-xs font-semibold hover:opacity-95 transition-opacity">
-            Download Ready HTML
+          <a href="tel:+919250496179" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i>
+            Call +91 9250496179
+          </a>
+          <button id="footerListBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg gold-gradient text-obsidian text-xs font-semibold hover:opacity-95 transition-opacity">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            List Your Property
           </button>
         </div>
       </div>
@@ -670,29 +688,40 @@
           Owned By SP Tiwari | Developed By Aradhy Tiwari &amp; Google
         </div>
         <div class="text-slate-400 text-[11px]">
-          Tip: After adding new listings, tap <strong class="text-slate-200">Download Ready HTML</strong> to save them permanently into <code>index.html</code>.
+          &copy; 2026 LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI · Verified Real Estate Advisory
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Post Property Listing Modal (99acres-Style) -->
+  <!-- Owner Property Submission Modal (Direct to SP Tiwari for Verification) -->
   <div id="postPropertyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
         <div>
-          <h3 class="font-serif text-lg font-bold text-obsidian">Post a New Property Listing</h3>
-          <p class="text-xs text-slate-500">Add commercial or residential inventory live to your portal.</p>
+          <h3 class="font-serif text-lg font-bold text-obsidian">List Your Property With SP Tiwari</h3>
+          <p class="text-xs text-slate-500">Submit your property details directly to SP Tiwari for verification &amp; listing.</p>
         </div>
-        <button id="closePostPropertyModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Close post property modal">
+        <button id="closePostPropertyModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Close list property modal">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <form id="postPropertyForm" class="mt-4 space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ownerName" class="block text-xs font-semibold text-slate-700 mb-1">Owner / Contact Name *</label>
+            <input id="ownerName" type="text" required placeholder="Your full name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+          <div>
+            <label for="ownerPhone" class="block text-xs font-semibold text-slate-700 mb-1">Owner Phone / WhatsApp *</label>
+            <input id="ownerPhone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+        </div>
+
         <div>
           <label for="propTitle" class="block text-xs font-semibold text-slate-700 mb-1">Property Title *</label>
-          <input id="propTitle" type="text" required placeholder="e.g., 2,400 sq ft Furnished Coaching Space" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          <input id="propTitle" type="text" required placeholder="e.g., 2,400 sq ft Furnished Coaching Space / 3 BHK Villa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -700,7 +729,7 @@
             <label for="propDeal" class="block text-xs font-semibold text-slate-700 mb-1">Deal Type</label>
             <select id="propDeal" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold/50">
               <option value="Lease / Rent">Lease / Rent</option>
-              <option value="Buy">Buy / Sale</option>
+              <option value="Sell">Sell</option>
             </select>
           </div>
           <div>
@@ -738,8 +767,8 @@
             <input id="propArea" type="number" min="100" required placeholder="2200" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
           </div>
           <div>
-            <label for="propPrice" class="block text-xs font-semibold text-slate-700 mb-1">Price / Rent</label>
-            <input id="propPrice" type="text" placeholder="₹1.2L/mo or On Request" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+            <label for="propPrice" class="block text-xs font-semibold text-slate-700 mb-1">Expected Price</label>
+            <input id="propPrice" type="text" placeholder="₹1.2L/mo or On Call" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
           </div>
           <div>
             <label for="propFurnishing" class="block text-xs font-semibold text-slate-700 mb-1">Furnishing</label>
@@ -751,35 +780,23 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="propConfig" class="block text-xs font-semibold text-slate-700 mb-1">Configuration / Key Spec</label>
-            <input id="propConfig" type="text" placeholder="e.g., 35 Workstations · 2 Cabins" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-          </div>
-          <div>
-            <label for="propPossession" class="block text-xs font-semibold text-slate-700 mb-1">Availability</label>
-            <input id="propPossession" type="text" value="Ready to Move" placeholder="Ready to Move / Immediate" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-          </div>
-        </div>
-
         <div>
-          <label for="propHighlights" class="block text-xs font-semibold text-slate-700 mb-1">Amenities / Highlights (comma separated)</label>
-          <input id="propHighlights" type="text" placeholder="Main road facing, Lift, Power backup, Parking" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          <label for="propDesc" class="block text-xs font-semibold text-slate-700 mb-1">Key Details &amp; Amenities</label>
+          <textarea id="propDesc" rows="2" placeholder="Floor number, parking, cabins/bedrooms, possession status..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
         </div>
 
-        <div>
-          <label for="propDesc" class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
-          <textarea id="propDesc" rows="2" placeholder="Prime location property with great road visibility and parking..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
-        </div>
+        <p class="text-[11px] text-slate-500">
+          All submissions are reviewed and verified personally by <strong>SP Tiwari</strong> before being listed on the portal.
+        </p>
 
-        <div>
-          <label for="propPhoto" class="block text-xs font-semibold text-slate-700 mb-1">Property Photo (Optional — from Phone Gallery)</label>
-          <input id="propPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sand file:text-obsidian hover:file:bg-gold/30" />
-        </div>
-
-        <div class="pt-2 flex gap-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
-            Publish Listing to Portal
+        <div class="pt-1 flex flex-col sm:flex-row gap-2">
+          <button type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Send to SP Tiwari on WhatsApp
+          </button>
+          <button id="ownerSubmitEmailBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-obsidian hover:bg-charcoal text-white font-semibold text-xs sm:text-sm transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-gold"></i>
+            Email
           </button>
         </div>
       </form>
@@ -895,72 +912,111 @@
     </div>
   </div>
 
-  <!-- Edit Contact Settings Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+  <!-- Owner-Only Add Live Listing Modal -->
+  <div id="ownerAddModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
-        <h3 class="font-serif text-lg font-bold text-obsidian">Customize Contact Details</h3>
-        <button id="closeSettingsModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Close settings">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-obsidian">Add Live Property (Owner Only)</h3>
+          <p class="text-xs text-slate-500">Adds directly to your portal. Tap <strong>Download Updated index.html</strong> after adding to publish on GitHub.</p>
+        </div>
+        <button id="closeOwnerAddModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Close owner add modal">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <p class="mt-3 text-xs text-slate-600">
-        Your official details are pre-filled. Edit anytime and tap Download HTML to save permanently.
-      </p>
-      <form id="settingsForm" class="mt-4 space-y-3.5">
-        <div>
-          <label for="cfgPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number (with country code)</label>
-          <input id="cfgPhone" type="tel" placeholder="+91 9250496179" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div>
-          <label for="cfgWhatsapp" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number (digits only, e.g. 919250496179)</label>
-          <input id="cfgWhatsapp" type="text" placeholder="919250496179" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div>
-          <label for="cfgEmail" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-          <input id="cfgEmail" type="email" placeholder="sptiwariluxuryhomes4youlucknow@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div>
-          <label for="cfgYoutube" class="block text-xs font-semibold text-slate-700 mb-1">YouTube Channel URL</label>
-          <input id="cfgYoutube" type="url" placeholder="https://www.youtube.com/@realtorSptiwari-j1n" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div>
-          <label for="cfgInstagram" class="block text-xs font-semibold text-slate-700 mb-1">Instagram Profile URL</label>
-          <input id="cfgInstagram" type="url" placeholder="https://www.instagram.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div>
-          <label for="cfgWaChannel" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Channel URL</label>
-          <input id="cfgWaChannel" type="url" placeholder="https://whatsapp.com/channel/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
-        </div>
-        <div class="pt-2 flex gap-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-obsidian font-semibold text-sm hover:opacity-95">
-            Save Details
-          </button>
-          <button id="downloadCustomHtmlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-obsidian text-white font-semibold text-xs hover:bg-charcoal">
-            Download HTML
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Publish on Google Guide Modal -->
-  <div id="publishModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
-        <h3 class="font-serif text-lg font-bold text-obsidian">How to Publish Free on Google</h3>
-        <button id="closePublishModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Close publish guide">
-          <i data-lucide="x" class="w-4 h-4"></i>
+      <form id="ownerAddForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="admTitle" class="block text-xs font-semibold text-slate-700 mb-1">Property Title *</label>
+          <input id="admTitle" type="text" required placeholder="e.g., 2,500 sq ft Furnished Coaching Space" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="admDeal" class="block text-xs font-semibold text-slate-700 mb-1">Deal Type</label>
+            <select id="admDeal" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option value="Lease / Rent">Lease / Rent</option>
+              <option value="Buy">Buy / Sale</option>
+            </select>
+          </div>
+          <div>
+            <label for="admCategory" class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+            <select id="admCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option value="Commercial">Commercial Office</option>
+              <option value="Coaching">Coaching Space</option>
+              <option value="Villa">Luxury Villa</option>
+              <option value="Flat">Modern Flat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="admCity" class="block text-xs font-semibold text-slate-700 mb-1">City</label>
+            <select id="admCity" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option value="Lucknow">Lucknow</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Noida">Noida</option>
+              <option value="Greater Noida">Greater Noida</option>
+              <option value="Gurugram">Gurugram</option>
+            </select>
+          </div>
+          <div>
+            <label for="admLocality" class="block text-xs font-semibold text-slate-700 mb-1">Locality / Road *</label>
+            <input id="admLocality" type="text" required placeholder="e.g., Naval Kishore Rd, Hazratganj" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="admArea" class="block text-xs font-semibold text-slate-700 mb-1">Area (sq ft) *</label>
+            <input id="admArea" type="number" min="100" required placeholder="2200" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+          <div>
+            <label for="admPrice" class="block text-xs font-semibold text-slate-700 mb-1">Price / Rent</label>
+            <input id="admPrice" type="text" placeholder="₹1.2L/mo or On Request" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+          <div>
+            <label for="admFurnishing" class="block text-xs font-semibold text-slate-700 mb-1">Furnishing</label>
+            <select id="admFurnishing" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option value="Furnished">Furnished</option>
+              <option value="Semi-Furnished">Semi-Furnished</option>
+              <option value="Unfurnished">Unfurnished</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="admConfig" class="block text-xs font-semibold text-slate-700 mb-1">Configuration</label>
+            <input id="admConfig" type="text" placeholder="e.g., 40 Workstations · 2 Cabins" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+          <div>
+            <label for="admPossession" class="block text-xs font-semibold text-slate-700 mb-1">Availability</label>
+            <input id="admPossession" type="text" value="Ready to Move" placeholder="Ready to Move / Immediate" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+        </div>
+
+        <div>
+          <label for="admHighlights" class="block text-xs font-semibold text-slate-700 mb-1">Highlights (comma separated)</label>
+          <input id="admHighlights" type="text" placeholder="Main road facing, Lift, Power backup, Parking" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50" />
+        </div>
+
+        <div>
+          <label for="admDesc" class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+          <textarea id="admDesc" rows="2" placeholder="Prime location property with road visibility and parking..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
+        </div>
+
+        <div>
+          <label for="admPhoto" class="block text-xs font-semibold text-slate-700 mb-1">Property Photo (Optional — auto-compressed)</label>
+          <input id="admPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sand file:text-obsidian hover:file:bg-gold/30" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+          Add Property to Website
         </button>
-      </div>
-      <ol class="mt-4 space-y-3 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
-        <li><strong class="text-obsidian">Host free on GitHub Pages / Netlify:</strong> Upload <code>index.html</code> to your public GitHub repository and turn on Settings &rarr; Pages &rarr; Branch: <code>main</code>.</li>
-        <li><strong class="text-obsidian">Add to Google Search Console:</strong> Open search.google.com/search-console, add your live HTTPS link, verify ownership, and request indexing.</li>
-        <li><strong class="text-obsidian">Create a Google Business Profile:</strong> Register <em>LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI</em> on Google Business Profile with your phone number, photos, and website link for Lucknow &amp; Maps visibility.</li>
-      </ol>
-      <div class="mt-5 flex justify-end">
-        <button id="closePublishModalFooter" type="button" class="px-5 py-2 rounded-xl bg-obsidian text-white text-sm font-semibold hover:bg-charcoal">Got It</button>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -1241,7 +1297,8 @@
         config: { ...DEFAULT_CONFIG },
         activeModalId: null,
         lastPreparedText: '',
-        nriGoal: 'Luxury Villa / Flat for Family'
+        nriGoal: 'Luxury Villa / Flat for Family',
+        isOwnerMode: false
       };
 
       function getAllListings() {
@@ -1408,7 +1465,7 @@
                   </span>
                 </div>
                 <div class="absolute top-3 right-3 flex items-center gap-1.5">
-                  ${item.isCustom ? `
+                  ${(item.isCustom && state.isOwnerMode) ? `
                     <button type="button" data-delete-id="${item.id}" class="delete-listing-btn w-8 h-8 rounded-full bg-rose-600/90 hover:bg-rose-600 text-white flex items-center justify-center shadow-sm" aria-label="Delete custom listing" title="Remove listing">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>` : ''}
@@ -1619,8 +1676,7 @@
         phoneLabel.textContent = state.config.phone ? `Call ${state.config.phone}` : 'Call Consultant (Set Number)';
         const emailLabel = document.getElementById('hubEmailLabel');
         if (emailLabel) emailLabel.textContent = state.config.email ? state.config.email : 'Email SP Tiwari';
-        const statusNote = document.getElementById('contactStatusNote');
-        statusNote.textContent = 'All official contact links (Phone, WhatsApp, Channel, Email, YouTube & Instagram) are live and ready to publish.';
+
       }
 
       function renderInquiries() {
@@ -1654,8 +1710,7 @@
       function openWhatsappWithMessage(msg) {
         const digits = (state.config.whatsapp || '').replace(/\D/g, '');
         if (!digits) {
-          copyText(msg, 'No WhatsApp number set yet — message copied!');
-          document.getElementById('settingsModal').classList.remove('hidden');
+          copyText(msg, 'Message copied!');
           return;
         }
         window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -1757,70 +1812,51 @@
         document.getElementById('postPropertyModal').classList.add('hidden');
       });
 
-      document.getElementById('postPropertyForm').addEventListener('submit', (e) => {
-        e.preventDefault();
+      function buildOwnerSubmissionMessage() {
+        const ownerName = document.getElementById('ownerName').value.trim();
+        const ownerPhone = document.getElementById('ownerPhone').value.trim();
         const title = document.getElementById('propTitle').value.trim();
         const dealType = document.getElementById('propDeal').value;
         const category = document.getElementById('propCategory').value;
         const city = document.getElementById('propCity').value;
         const locality = document.getElementById('propLocality').value.trim();
-        const areaSqft = Number(document.getElementById('propArea').value) || 1500;
-        const priceLabel = document.getElementById('propPrice').value.trim() || 'Price on Request';
+        const areaSqft = document.getElementById('propArea').value.trim();
+        const priceLabel = document.getElementById('propPrice').value.trim() || 'On Call / Request';
         const furnishing = document.getElementById('propFurnishing').value;
-        const config = document.getElementById('propConfig').value.trim() || `${category} Space`;
-        const possession = document.getElementById('propPossession').value.trim() || 'Ready to Move';
-        const rawHighlights = document.getElementById('propHighlights').value.trim();
-        const highlights = rawHighlights
-          ? rawHighlights.split(',').map(s => s.trim()).filter(Boolean)
-          : ['Verified listing by SP Tiwari', 'Direct site visit available'];
-        const description = document.getElementById('propDesc').value.trim() || `${title} located in ${locality}, ${city}. Contact LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI for details.`;
-        const photoInput = document.getElementById('propPhoto');
+        const description = document.getElementById('propDesc').value.trim();
+        return [
+          'New Owner Property Submission — LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI',
+          `Owner Name: ${ownerName}`,
+          `Owner Phone: ${ownerPhone}`,
+          `Property Title: ${title}`,
+          `Deal: ${dealType} | Category: ${category}`,
+          `Location: ${locality}, ${city}`,
+          `Area: ${areaSqft} sq ft | Furnishing: ${furnishing}`,
+          `Expected Price/Rent: ${priceLabel}`,
+          description ? `Details: ${description}` : '',
+          'Please verify and contact me to list this property.'
+        ].filter(Boolean).join('\n');
+      }
 
-        const finalizeListing = (imgSrc) => {
-          const newListing = {
-            id: 'custom-' + Date.now(),
-            title,
-            category,
-            dealType,
-            city,
-            location: `${locality}, ${city}`,
-            areaSqft,
-            size: `${areaSqft.toLocaleString('en-IN')} sq ft`,
-            config,
-            furnishing,
-            possession,
-            priceLabel,
-            badge: `New · ${category}`,
-            image: imgSrc || CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Commercial,
-            description,
-            highlights,
-            inquiryType: category === 'Coaching'
-              ? 'Coaching Space (2,000+ sq ft)'
-              : category === 'Villa'
-                ? 'Luxury Villa (Aliganj / Prime Area)'
-                : category === 'Flat'
-                  ? 'Modern Flat (Aliganj / Prime Area)'
-                  : 'Commercial Office (Hazratganj / Naval Kishore Rd)',
-            isCustom: true,
-            createdAt: Date.now()
-          };
-          state.customListings.unshift(newListing);
-          saveState();
-          resetAllFilters();
-          document.getElementById('postPropertyForm').reset();
-          document.getElementById('postPropertyModal').classList.add('hidden');
-          document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
-          showToast('New property added! Tap Download Ready HTML in footer to save permanently.');
-        };
+      document.getElementById('footerListBtn').addEventListener('click', openPostPropertyModal);
 
-        if (photoInput.files && photoInput.files[0]) {
-          const reader = new FileReader();
-          reader.onload = () => finalizeListing(reader.result);
-          reader.onerror = () => finalizeListing(null);
-          reader.readAsDataURL(photoInput.files[0]);
-        } else {
-          finalizeListing(null);
-        }
+      document.getElementById('postPropertyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = buildOwnerSubmissionMessage();
+        openWhatsappWithMessage(msg);
+        document.getElementById('postPropertyForm').reset();
+        document.getElementById('postPropertyModal').classList.add('hidden');
+        showToast('Opening WhatsApp to send your property details to SP Tiwari for verification!');
+      });
+
+      document.getElementById('ownerSubmitEmailBtn').addEventListener('click', () => {
+        const form = document.getElementById('postPropertyForm');
+        if (!form.reportValidity()) return;
+        const msg = buildOwnerSubmissionMessage();
+        const mailto = `mailto:${encodeURIComponent(state.config.email)}?subject=${encodeURIComponent('List My Property — LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI')}&body=${encodeURIComponent(msg)}`;
+        window.location.href = mailto;
+        document.getElementById('postPropertyModal').classList.add('hidden');
+        showToast('Opening Email to send your property details to SP Tiwari!');
       });
 
       // Calculator Modal
@@ -1968,50 +2004,6 @@
         openWhatsappWithMessage('Hello Shyam Prakash Tiwari (LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI), I would like to inquire about property options in Lucknow / Mumbai / Delhi / Noida / Greater Noida / Gurugram.');
       });
 
-      // Settings modal
-      function openSettings() {
-        document.getElementById('cfgPhone').value = state.config.phone;
-        document.getElementById('cfgWhatsapp').value = state.config.whatsapp;
-        document.getElementById('cfgEmail').value = state.config.email;
-        document.getElementById('cfgYoutube').value = state.config.youtube;
-        document.getElementById('cfgInstagram').value = state.config.instagram;
-        document.getElementById('cfgWaChannel').value = state.config.whatsappChannel;
-        document.getElementById('settingsModal').classList.remove('hidden');
-      }
-      document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
-      document.getElementById('footerEditBtn').addEventListener('click', openSettings);
-      document.getElementById('closeSettingsModal').addEventListener('click', () => {
-        document.getElementById('settingsModal').classList.add('hidden');
-      });
-      document.getElementById('settingsForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.config = {
-          phone: document.getElementById('cfgPhone').value.trim(),
-          whatsapp: document.getElementById('cfgWhatsapp').value.trim(),
-          email: document.getElementById('cfgEmail').value.trim(),
-          youtube: document.getElementById('cfgYoutube').value.trim(),
-          instagram: document.getElementById('cfgInstagram').value.trim(),
-          whatsappChannel: document.getElementById('cfgWaChannel').value.trim()
-        };
-        saveState();
-        renderConfigUI();
-        document.getElementById('settingsModal').classList.add('hidden');
-        showToast('Contact details updated');
-      });
-      document.getElementById('downloadCustomHtmlBtn').addEventListener('click', downloadReadyHtml);
-      document.getElementById('footerDownloadBtn').addEventListener('click', downloadReadyHtml);
-
-      // Publish guide modal
-      document.getElementById('openPublishGuideBtn').addEventListener('click', () => {
-        document.getElementById('publishModal').classList.remove('hidden');
-      });
-      document.getElementById('closePublishModal').addEventListener('click', () => {
-        document.getElementById('publishModal').classList.add('hidden');
-      });
-      document.getElementById('closePublishModalFooter').addEventListener('click', () => {
-        document.getElementById('publishModal').classList.add('hidden');
-      });
-
       // NRI Desk handlers
       document.querySelectorAll('.nri-goal-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2053,8 +2045,155 @@
         openWhatsappWithMessage(msg);
       });
 
+      // Owner-Only Mode (#admin URL or 5 quick taps on SP logo)
+      function setOwnerMode(active) {
+        state.isOwnerMode = Boolean(active);
+        const bar = document.getElementById('ownerAdminBar');
+        if (state.isOwnerMode) {
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+          document.getElementById('ownerAddModal').classList.add('hidden');
+        }
+        renderListings();
+        lucide.createIcons();
+      }
+
+      function checkAdminHash() {
+        if (window.location.hash.toLowerCase() === '#admin') {
+          setOwnerMode(true);
+        }
+      }
+
+      let logoTapCount = 0;
+      let logoTapTimer = null;
+      document.getElementById('brandLogoTap').addEventListener('click', (e) => {
+        logoTapCount += 1;
+        if (logoTapTimer) clearTimeout(logoTapTimer);
+        if (logoTapCount >= 5) {
+          e.preventDefault();
+          logoTapCount = 0;
+          setOwnerMode(!state.isOwnerMode);
+          showToast(state.isOwnerMode ? 'Owner Mode unlocked (SP Tiwari)' : 'Exited Owner Mode');
+        } else {
+          logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+        }
+      });
+
+      window.addEventListener('hashchange', checkAdminHash);
+
+      document.getElementById('adminAddListingBtn').addEventListener('click', () => {
+        document.getElementById('ownerAddModal').classList.remove('hidden');
+      });
+      document.getElementById('closeOwnerAddModal').addEventListener('click', () => {
+        document.getElementById('ownerAddModal').classList.add('hidden');
+      });
+      document.getElementById('adminDownloadHtmlBtn').addEventListener('click', () => {
+        // Hide admin bar in downloaded snapshot so public visitors never see it by default
+        const bar = document.getElementById('ownerAdminBar');
+        bar.classList.add('hidden');
+        downloadReadyHtml();
+        if (state.isOwnerMode) bar.classList.remove('hidden');
+      });
+      document.getElementById('adminExitBtn').addEventListener('click', () => {
+        if (window.location.hash.toLowerCase() === '#admin') {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+        }
+        setOwnerMode(false);
+        showToast('Exited Owner Mode — now viewing as public visitor');
+      });
+
+      function compressUploadedPhoto(file, cb) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              cb(canvas.toDataURL('image/jpeg', 0.8));
+            } catch (e) {
+              cb(reader.result);
+            }
+          };
+          img.onerror = () => cb(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => cb(null);
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('ownerAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('admTitle').value.trim();
+        const dealType = document.getElementById('admDeal').value;
+        const category = document.getElementById('admCategory').value;
+        const city = document.getElementById('admCity').value;
+        const locality = document.getElementById('admLocality').value.trim();
+        const areaSqft = Number(document.getElementById('admArea').value) || 1500;
+        const priceLabel = document.getElementById('admPrice').value.trim() || 'Price on Request';
+        const furnishing = document.getElementById('admFurnishing').value;
+        const config = document.getElementById('admConfig').value.trim() || `${category} Space`;
+        const possession = document.getElementById('admPossession').value.trim() || 'Ready to Move';
+        const rawHighlights = document.getElementById('admHighlights').value.trim();
+        const highlights = rawHighlights
+          ? rawHighlights.split(',').map(s => s.trim()).filter(Boolean)
+          : ['Verified listing by SP Tiwari', 'Direct site visit available'];
+        const description = document.getElementById('admDesc').value.trim() || `${title} located in ${locality}, ${city}. Contact LUXURIOUS PROPERTIES LUCKNOW BY SP TIWARI for details.`;
+        const photoInput = document.getElementById('admPhoto');
+
+        const saveNewOwnerListing = (imgSrc) => {
+          const newListing = {
+            id: 'owner-' + Date.now(),
+            title,
+            category,
+            dealType,
+            city,
+            location: `${locality}, ${city}`,
+            areaSqft,
+            size: `${areaSqft.toLocaleString('en-IN')} sq ft`,
+            config,
+            furnishing,
+            possession,
+            priceLabel,
+            badge: `Verified · ${category}`,
+            image: imgSrc || CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Commercial,
+            description,
+            highlights,
+            inquiryType: category === 'Coaching'
+              ? 'Coaching Space (2,000+ sq ft)'
+              : category === 'Villa'
+                ? 'Luxury Villa (Aliganj / Prime Area)'
+                : category === 'Flat'
+                  ? 'Modern Flat (Aliganj / Prime Area)'
+                  : 'Commercial Office (Hazratganj / Naval Kishore Rd)',
+            isCustom: true,
+            createdAt: Date.now()
+          };
+          state.customListings.unshift(newListing);
+          saveState();
+          resetAllFilters();
+          document.getElementById('ownerAddForm').reset();
+          document.getElementById('ownerAddModal').classList.add('hidden');
+          document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+          showToast('Property added! Tap "Download Updated index.html" in the top bar to save permanently.');
+        };
+
+        if (photoInput.files && photoInput.files[0]) {
+          compressUploadedPhoto(photoInput.files[0], saveNewOwnerListing);
+        } else {
+          saveNewOwnerListing(null);
+        }
+      });
+
       // Init
       loadState();
+      checkAdminHash();
       updateFilterUI();
       updateShortlistUI();
       renderListings();
